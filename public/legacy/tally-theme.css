@@ -1,0 +1,14 @@
+:root {
+  --bg: #eef4f6;
+  --brand: #087680;
+  --brand-d: #103e49;
+  --brand-l: #38adb6;
+  --brand-soft: #def2f1;
+  --line: #cbdcde;
+}
+body { background: var(--bg); }
+.panel, .card, .kpi { border-radius: 12px; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #087680;
+  outline-offset: 2px;
+}

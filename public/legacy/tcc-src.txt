@@ -830,8 +830,8 @@ async function exportExcel(){
 const pdfTxt=v=>String(v??'').replace(/[–—]/g,'-').replace(/▲/g,'+').replace(/▼/g,'-').replace(/×/g,'x').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x00-\xFF₹]/g,'');
 async function exportPDF(){
   try{toast('Preparing PDF…');await loadScript(LIBS.jspdf);await loadScript(LIBS.autotable);const d=pageExportData(),{jsPDF}=parent.jspdf;
-    const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4',compress:true});HOST.font(doc);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),BL=[8,118,128],INK=[16,41,44];
-    const header=()=>{doc.setFillColor(...BL);doc.rect(0,0,W,46,'F');doc.setTextColor(255);doc.setFont('A','bold');doc.setFontSize(16);doc.text(DB.company.name.toUpperCase(),32,29);doc.setTextColor(255);doc.setFont('A','normal');doc.setFontSize(11);doc.text(pdfTxt(d.title),W-32,29,{align:'right'})};
+    const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4',compress:true});HOST.font(doc);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),BL=[16,62,73],INK=[16,41,44];
+    const header=()=>{doc.setFillColor(...BL);doc.rect(0,0,W,46,'F');doc.setFillColor(32,178,170);doc.rect(0,46,W,2,'F');doc.setTextColor(255);doc.setFont('A','bold');doc.setFontSize(16);doc.text(DB.company.name.toUpperCase(),32,29);doc.setTextColor(255);doc.setFont('A','normal');doc.setFontSize(11);doc.text(pdfTxt(d.title),W-32,29,{align:'right'})};
     header();doc.setTextColor(...INK);doc.setFont('A','bold');doc.setFontSize(15);doc.text(pdfTxt(d.title),32,74);
     doc.setFont('A','normal');doc.setFontSize(9);doc.setTextColor(100,112,140);doc.text(pdfTxt(DB.company.name+(DB.company.gstin?'  |  GSTIN '+DB.company.gstin:'')+'  |  '+d.filt+'  |  Generated '+new Date().toLocaleString('en-IN')+' by '+S.user.name),32,90);
     let y=106;

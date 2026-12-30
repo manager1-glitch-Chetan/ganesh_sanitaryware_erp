@@ -24,6 +24,11 @@ export interface LoginProps {
 
 declare global {
   interface Window {
+    ganeshAssets: {
+      text: (file: string) => Promise<string>
+      reports: () => Promise<void>
+      attendance: () => Promise<void>
+    }
     ganeshUI: {
       shell: (props: ShellProps) => void
       login: (props: LoginProps) => void

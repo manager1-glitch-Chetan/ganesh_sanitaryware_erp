@@ -1,8 +1,10 @@
 import { Markup } from './Markup'
 import { Icon } from './Icon'
+import { useDraggableAssistant } from './useDraggableAssistant'
 import type { ShellProps } from './types'
 
 export function AppShell({ q, ai, employee, name, role, mark, icons, footer, ask, initials, view }: ShellProps & { view: string }) {
+  useDraggableAssistant()
   const icon = (key: string) => <Icon path={icons[key] || icons.doc} />
   return (
     <div id="app">

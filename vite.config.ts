@@ -30,7 +30,8 @@ export default defineConfig({
 const CACHE = 'ganesh-${version}';
 const FILES = ${JSON.stringify(urls)};
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  const core = FILES.filter(file => !file.startsWith('./products/') && !file.startsWith('./legacy/') || file === './legacy/app.js');
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(core)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('ganesh-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
@@ -39,7 +40,13 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(caches.open(CACHE).then(async cache => {
     if (event.request.mode === 'navigate') return (await cache.match('./index.html')) || fetch(event.request);
-    return (await cache.match(event.request)) || fetch(event.request);
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    const response = await fetch(event.request);
+    if (response.ok && FILES.some(file => new URL(file, self.registration.scope).href === event.request.url)) {
+      await cache.put(event.request, response.clone());
+    }
+    return response;
   }));
 });
 `)

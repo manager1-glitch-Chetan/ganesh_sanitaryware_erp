@@ -78,4 +78,6 @@ for name, (attrs, source) in zip(names, parser.scripts):
             return quote + numbers[number] + quote
         source = re.sub(r"""(['"])([6-9]\d{9})\1""", replace_contact, source)
         source = re.sub(r"(settings:\{name:'Ganesh Sanitaryware',phone:)'\d{10}'", r"\1''", source)
+        from modernize import modernize
+        source = modernize(root, source)
     (legacy / name).write_text(source, encoding="utf-8")

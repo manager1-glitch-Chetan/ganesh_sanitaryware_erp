@@ -20,7 +20,7 @@ async function run() {
       await sleep(500)
     }
     browser = await chromium.launch({ executablePath, headless: true })
-    for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }].filter(v => !process.env.TEST_WIDTH || v.width === +process.env.TEST_WIDTH)) {
       const context = await browser.newContext({ viewport })
       const page = await context.newPage()
       const errors = []
@@ -55,6 +55,48 @@ async function run() {
         await page.locator('#main > *').first().waitFor()
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
         assert.equal(overflow, false, route + ' has page overflow at ' + viewport.width)
+      }
+      await page.goto(url + '/#/tally/overview')
+      const tally = page.frameLocator('#tcc')
+      await tally.locator('#view').waitFor({ state: 'visible' })
+      await tally.locator('#view').getByText(/./).first().waitFor()
+      await screenshot('tally')
+      await page.goto(url + '/#/tally/receivables')
+      await page.frameLocator('#tcc').locator('#view').getByText(/./).first().waitFor()
+      if (viewport.width === 1440) {
+        await page.frameLocator('#tcc').locator('#pdfBtn').click()
+        await page.locator('dialog[open].pdv').waitFor()
+        await page.locator('dialog[open] [data-act="close"]').last().click()
+        const fab = page.locator('#fab')
+        const box = await fab.boundingBox()
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(box.x - 120, box.y - 100, { steps: 8 })
+        await page.mouse.up()
+        const moved = await fab.boundingBox()
+        assert.ok(moved.x < box.x - 50, 'Assistant should move when dragged')
+        await page.goto(url + '/#/inventory')
+        const image = page.locator('img[src*="/products/"]').first()
+        await image.waitFor()
+        await image.scrollIntoViewIfNeeded()
+        assert.ok(await image.evaluate(async img => { await img.decode(); return img.naturalWidth >= 1000 }), 'Product image should be HD')
+        await page.goto(url + '/#/masters')
+        for (const [kind, name] of [['customers', 'Demo Master Customer'], ['vendors', 'Demo Master Vendor']]) {
+          await page.locator('[data-act="mGo"][data-arg="' + kind + '"]').click()
+          await page.getByRole('button', { name: kind === 'customers' ? 'Add customer' : 'Add vendor' }).click()
+          const master = page.locator('dialog[open] form').last()
+          await master.locator('[name="name"]').fill(name)
+          await master.locator('[name="phone"]').fill(kind === 'customers' ? '9876500002' : '9876500003')
+          await master.locator('[name="email"]').fill('demo@example.com')
+          await master.locator('[name="address"]').fill('Demo billing address')
+          await master.getByRole('button', { name: 'Save', exact: true }).click()
+          await page.locator('dialog[open]').last().waitFor({ state: 'hidden' })
+          const search = page.locator('#main input[type="search"]').first()
+          if (await search.count()) await search.fill(name)
+          await page.getByRole('button', { name, exact: true }).click()
+          await page.getByText('demo@example.com', { exact: true }).last().waitFor()
+          await page.locator('dialog[open] [data-act="close"]').last().click()
+        }
       }
       assert.deepEqual(errors, [], 'Browser errors at ' + viewport.width)
       console.log('Passed local UI and sample lead at ' + viewport.width + 'px')

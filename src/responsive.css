@@ -1,12 +1,32 @@
 /* Responsive refinements layered over the original component styles. */
 :root {
   --surface-shadow: 0 12px 36px rgb(10 59 65 / 10%);
+  --board: #09949d;
+  --board2: #076d76;
+  --deep: #103e49;
+  --bg: #eef4f6;
+  --tint: #def2f1;
 }
 
 /* Keep the login immediately readable on first paint. */
 .lsc > img, .lbd, .sign i, .lpn, .lc:not(.shake) {
   animation: none;
 }
+.lbd { overflow: hidden; }
+.lbd::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 18%) 48%, transparent 70%);
+  transform: translateX(-110%);
+  animation: brand-sheen 1.8s ease-out 1;
+}
+.lic svg { animation: logo-arrive .65s cubic-bezier(.2,.8,.2,1) both; }
+.lc:not(.shake) { animation: card-arrive .5s ease-out both; }
+@keyframes brand-sheen { to { transform: translateX(110%); } }
+@keyframes logo-arrive { from { transform: scale(.88) rotate(-8deg); } to { transform: scale(1) rotate(0); } }
+@keyframes card-arrive { from { transform: translateY(7px); } to { transform: translateY(0); } }
 
 html { scroll-padding-top: 5rem; }
 button, a, input, select, textarea { touch-action: manipulation; }
@@ -31,6 +51,31 @@ main, .pn, .tb, .mb, .fg, .fk, .tw { min-width: 0; }
 td, th, .amt, .b { font-variant-numeric: tabular-nums; }
 .pn { border-radius: 12px; }
 .btn { border-radius: 8px; }
+.pn { box-shadow: 0 3px 12px rgb(16 62 73 / 5%); }
+.pn > header { background: linear-gradient(110deg, #f0faf9, #fff); border-radius: 12px 12px 0 0; }
+dialog .mh { background: linear-gradient(115deg, #103e49, #087680); }
+.fg .fs {
+  color: #075c67;
+  border-left: 4px solid #0b949f;
+  padding: .5rem .65rem;
+  background: #e8f5f5;
+  border-radius: 6px;
+}
+.fg .fs:nth-of-type(3n + 2) { color: #493e82; border-color: #7764bf; background: #f1effb; }
+.fg .fs:nth-of-type(3n) { color: #86520e; border-color: #d69a39; background: #fff4df; }
+.fg .fs::after { opacity: .45; }
+.fg .fl > span { color: #29464c; }
+.fg :is(input, select, textarea):focus { border-color: #087680; background: #fff; }
+.gc img, .bsl img {
+  object-fit: contain;
+  aspect-ratio: 1;
+  padding: .65rem;
+  background: radial-gradient(ellipse at center, #fff 35%, #eaf2f4 100%);
+}
+.gc { border-radius: 14px; box-shadow: var(--surface-shadow); }
+.pth, .imgf img, .zim { object-fit: contain; background: #fff; }
+.fab { touch-action: none; cursor: grab; }
+.fab.dragging { cursor: grabbing; box-shadow: 0 6px 22px rgb(7 109 118 / 45%); }
 .btn:focus-visible, .side button:focus-visible, .bot button:focus-visible {
   outline: 3px solid #38adb6;
   outline-offset: 2px;
@@ -96,4 +141,12 @@ td, th, .amt, .b { font-variant-numeric: tabular-nums; }
   .top .ask > .ic { display: none; }
   .dmg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lin input { padding-left: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lbd::after, .lic svg, .lc:not(.shake) { animation: none; }
+}
+
+@media print {
+  .side, .top, .bot, .fab, .skip-link { display: none !important; }
+  main { padding: 0; max-width: none; }
 }

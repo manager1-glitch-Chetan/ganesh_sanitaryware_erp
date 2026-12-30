@@ -32,31 +32,51 @@ window.ganeshUI = {
 const base = new URL(import.meta.env.BASE_URL, document.baseURI)
 const asset = (file: string) => new URL('legacy/' + file, base).href
 
-async function loadOriginalAssets() {
-  // Keep the bundled report, spreadsheet and attendance assets available to the
-  // original business modules. They are loaded locally with the application.
-  const dataFiles = ['tcc-src', 'fa-lib', 'fa-det', 'fa-det-m', 'fa-lm', 'fa-lm-m', 'fa-rec', 'fa-rec-m']
-  await Promise.all(dataFiles.map(async id => {
-    const response = await fetch(asset(id + '.txt'))
-    if (!response.ok) throw new Error('Could not load ' + id)
-    const element = document.createElement('script')
-    element.type = 'text/plain'
-    element.id = id
-    element.textContent = await response.text()
-    document.body.appendChild(element)
-  }))
-  for (const file of ['jspdf.js', 'autotable.js', 'xlsx.js', 'app.js']) {
-    await new Promise<void>((resolve, reject) => {
+const texts = new Map<string, Promise<string>>()
+const scripts = new Map<string, Promise<void>>()
+function loadText(file: string) {
+  if (!texts.has(file)) {
+    texts.set(file, fetch(asset(file)).then(response => {
+      if (!response.ok) throw new Error('Could not load ' + file)
+      return response.text()
+    }).catch(error => { texts.delete(file); throw error }))
+  }
+  return texts.get(file)!
+}
+function loadScript(file: string) {
+  if (!scripts.has(file)) {
+    scripts.set(file, new Promise<void>((resolve, reject) => {
       const script = document.createElement('script')
       script.src = asset(file)
       script.onload = () => resolve()
       script.onerror = () => reject(new Error('Could not load ' + file))
       document.body.appendChild(script)
-    })
+    }).catch(error => { scripts.delete(file); throw error }))
+  }
+  return scripts.get(file)!
+}
+window.ganeshAssets = {
+  text: loadText,
+  reports: async () => {
+    await Promise.all([
+      loadScript('jspdf.js').then(() => loadScript('autotable.js')),
+      loadScript('xlsx.js')
+    ])
+  },
+  attendance: async () => {
+    await Promise.all(['fa-lib', 'fa-det', 'fa-det-m', 'fa-lm', 'fa-lm-m', 'fa-rec', 'fa-rec-m'].map(async id => {
+      if (document.getElementById(id)) return
+      const content = await loadText(id + '.txt')
+      const element = document.createElement('script')
+      element.type = 'text/plain'
+      element.id = id
+      element.textContent = content
+      document.body.appendChild(element)
+    }))
   }
 }
 
-loadOriginalAssets().catch(error => {
+loadScript('app.js').catch(error => {
   console.error(error)
   flushSync(() => root.render(
     <div className="min-h-screen grid place-items-center bg-slate-50 p-6 text-ink">
