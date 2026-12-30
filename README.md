@@ -13,6 +13,8 @@ npm run dev
 
 Open the local URL printed by Vite.
 
+For responsive UI smoke tests, install Microsoft Edge or set `BROWSER_PATH` to a Chromium executable, then run `npm run test:ui`. The test uses isolated browser storage and creates a sample lead locally. It checks navigation and horizontal page overflow at phone, tablet and desktop widths.
+
 For a production build and preview, run
 
 ```powershell

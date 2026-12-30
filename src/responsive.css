@@ -1,0 +1,99 @@
+/* Responsive refinements layered over the original component styles. */
+:root {
+  --surface-shadow: 0 12px 36px rgb(10 59 65 / 10%);
+}
+
+/* Keep the login immediately readable on first paint. */
+.lsc > img, .lbd, .sign i, .lpn, .lc:not(.shake) {
+  animation: none;
+}
+
+html { scroll-padding-top: 5rem; }
+button, a, input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #087680; outline-offset: 3px; }
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 100;
+  transform: translateY(-180%);
+  background: white;
+  color: #0a3b41;
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+}
+.skip-link:focus { transform: none; }
+#app > div:has(> main) { min-width: 0; }
+main, .pn, .tb, .mb, .fg, .fk, .tw { min-width: 0; }
+.tw { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.mb, dialog, .side { overscroll-behavior: contain; }
+.ph h2, .ph p, .pn header, .nm { overflow-wrap: anywhere; }
+td, th, .amt, .b { font-variant-numeric: tabular-nums; }
+.pn { border-radius: 12px; }
+.btn { border-radius: 8px; }
+.btn:focus-visible, .side button:focus-visible, .bot button:focus-visible {
+  outline: 3px solid #38adb6;
+  outline-offset: 2px;
+}
+
+@media (min-width: 861px) {
+  #login { background: #edf4f4; }
+  .lpn { padding: 2rem; }
+  .lc {
+    width: min(460px, 100%);
+    padding: clamp(1.5rem, 3vw, 2.6rem);
+    background: white;
+    border: 1px solid #d3e1e2;
+    border-radius: 20px;
+    box-shadow: var(--surface-shadow);
+  }
+  .lic { width: 66px; }
+}
+
+@media (max-width: 860px) {
+  #login { min-height: 100dvh; }
+  .lsc { height: clamp(145px, 23dvh, 215px); }
+  .lbd { padding: calc(.65rem + env(safe-area-inset-top)) 1rem .8rem; }
+  .sign { font-size: clamp(25px, 6.7vw, 52px); }
+  .lpn {
+    padding: 0 max(1rem, env(safe-area-inset-left)) calc(1.25rem + env(safe-area-inset-bottom));
+    margin-top: -18px;
+  }
+  .lc { width: min(460px, 100%); }
+  .lic { width: 56px; margin: -28px 0 .6rem; }
+  .lc h1 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+  .lin input, .lc input { font-size: 16px; }
+}
+
+@media (max-width: 720px) {
+  main { padding-inline: max(.75rem, env(safe-area-inset-left)); }
+  .top { padding-inline: max(.75rem, env(safe-area-inset-left)); }
+  .top .ask { min-width: 0; }
+  .top .ask input { min-width: 0; width: 100%; }
+  .top .ask > .ic { flex: none; }
+  .top .me { padding: .2rem; }
+  .bot { padding-inline: max(.35rem, env(safe-area-inset-left)); }
+  .bot button { min-width: 0; font-size: .72rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .ph { gap: .7rem; }
+  .pn > header { flex-wrap: wrap; }
+  .fg { grid-template-columns: minmax(0, 1fr); }
+  .fg > * { min-width: 0; grid-column: 1 / -1; }
+  dialog.m {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 14px;
+  }
+  dialog.dr { width: 100%; max-width: 100%; height: 100dvh; }
+  .mb { padding: .85rem; }
+  .mf { position: sticky; bottom: 0; background: white; }
+  .mf .btn { flex: 1 1 auto; }
+  .dmg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dmg button { min-width: 0; font-size: .86rem; }
+}
+
+@media (max-width: 380px) {
+  .top .ask > .ic { display: none; }
+  .dmg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lin input { padding-left: 2.6rem; }
+}

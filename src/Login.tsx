@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Markup } from './Markup'
+import { Icon } from './Icon'
 import type { LoginProps } from './types'
 
 export function Login({ scene, mark, icons, message, demos, phone }: LoginProps) {
@@ -7,7 +8,7 @@ export function Login({ scene, mark, icons, message, demos, phone }: LoginProps)
     <i key={index} style={{ '--i': index + offset } as CSSProperties}>{letter}</i>
   ))
   const field = (icon: string, label: string, input: React.ReactNode) => (
-    <label className="fl"><span>{label}</span><div className="lin"><Markup html={icons[icon]} />{input}</div></label>
+    <label className="fl"><span>{label}</span><div className="lin"><Icon path={icons[icon]} />{input}</div></label>
   )
   const roles: Record<string, string> = { Admin: 'store', Manager: 'chart', Sales: 'cart', Purchase: 'box', HR: 'user', Staff: 'clock' }
   return (
@@ -31,7 +32,7 @@ export function Login({ scene, mark, icons, message, demos, phone }: LoginProps)
             {field('user', 'Username or email', <input name="u" autoComplete="username" autoCapitalize="none" spellCheck={false} enterKeyHint="next" required />)}
             {field('lock', 'Password', <>
               <input name="p" type="password" autoComplete="current-password" enterKeyHint="go" required />
-              <button type="button" className="ib" id="sp" aria-label="Show password"><Markup html={icons.eye} /></button>
+              <button type="button" className="ib" id="sp" aria-label="Show password"><Icon path={icons.eye} /></button>
             </>)}
             <div className="row sp">
               <label className="row kp"><input type="checkbox" name="keep" />Keep me logged in</label>
@@ -45,7 +46,7 @@ export function Login({ scene, mark, icons, message, demos, phone }: LoginProps)
               <span className="sm mut">Sample logins, one tap</span>
               <div className="dmg">{demos.map(u => (
                 <button key={u.username} type="button" data-act="demoIn" data-arg={u.username}>
-                  <Markup html={icons[roles[u.role] || 'user']} />{u.role}
+                  <Icon path={icons[roles[u.role] || 'user']} />{u.role}
                 </button>
               ))}</div>
             </div>

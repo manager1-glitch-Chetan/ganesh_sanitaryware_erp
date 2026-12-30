@@ -1,10 +1,12 @@
 import { Markup } from './Markup'
+import { Icon } from './Icon'
 import type { ShellProps } from './types'
 
 export function AppShell({ q, ai, employee, name, role, mark, icons, footer, ask, initials, view }: ShellProps & { view: string }) {
-  const icon = (key: string) => <Markup html={icons[key] || icons.doc} />
+  const icon = (key: string) => <Icon path={icons[key] || icons.doc} />
   return (
     <div id="app">
+      <a className="skip-link" href="#main">Skip to main content</a>
       <aside className="side">
         <button className="lock" data-act="go" data-arg="dashboard" aria-label="Ganesh Sanitaryware, go to dashboard">
           <Markup html={mark} />
