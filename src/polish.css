@@ -1,0 +1,70 @@
+/* Shared visual system for the workspace. */
+:root {
+  --bg: #f2f5f8;
+  --line: #dce5e9;
+  --mut: #526975;
+  --deep: #153b49;
+  --board2: #086c75;
+  --board: #07858e;
+}
+body { background: var(--bg); color: #193440; }
+.side { background: linear-gradient(165deg, #124754 0%, #103543 65%, #102e3c 100%); }
+.lock { background: transparent; border-bottom: 1px solid #ffffff25; box-shadow: none; }
+.lock b, .lock i { text-shadow: none; }
+.nav { padding: .9rem .7rem; scrollbar-color: #49717b transparent; }
+.nav button { color: #e1edf0; border-radius: 9px; }
+.nav button:hover { background: #ffffff17; }
+.nav .on, .nav .on:hover { background: #dcf4f1; color: #07565d; box-shadow: none; }
+.nav .grp { color: #fff; }
+.top { min-height: 64px; background: #fff; border-bottom: 1px solid var(--line); }
+.top .ask { background: #f0f5f7; border: 1px solid var(--line); border-radius: 12px; }
+.top .ask:focus-within { border-color: #07858e; }
+main { padding: clamp(1rem, 2.5vw, 2rem); padding-bottom: 4rem; }
+.ph { margin-bottom: 1.5rem; }
+.ph h2 { letter-spacing: -.035em; color: #183844; }
+.ph p { margin-top: .25rem; }
+.stack { gap: 1.15rem; }
+.pn, .strip, .flow { border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 3px 12px #1838440a; }
+.pn > header { background: #fff; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 1rem 1.15rem; }
+.pn h3 { color: #203e4b; letter-spacing: -.015em; }
+.btn, .btn.p, .btn.d.p { box-shadow: none; border-radius: 10px; }
+.btn.p { background: #087780; border-color: #087780; }
+.btn:hover { box-shadow: 0 2px 8px #173e4914; }
+.btn.p:active, .btn:active { transform: translateY(1px); }
+.brief { background: linear-gradient(110deg, #103b49, #086d76); border-radius: 18px; box-shadow: 0 6px 18px #164b5420; }
+.brief .hd { color: #a5efdf; }
+.brief p { color: #f0fafb; }
+/* Show the sales stages as compact, readable metric cards. */
+.flow { background: transparent; border: 0; box-shadow: none; padding: 0; gap: .75rem; }
+.flow button {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 15px;
+  background: #fff; box-shadow: 0 3px 12px #1838440a;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.flow button:hover { border-color: #65b5b7; transform: translateY(-2px); box-shadow: 0 6px 18px #18384414; }
+.flow .hd { color: #42616c; font-size: .88rem; margin: 0; }
+.flow .tank { display: flex; height: auto; margin: .45rem 0; }
+.flow .tank::before, .flow .bub { display: none; }
+.flow .q { border: 0; box-shadow: none; padding: 0; height: auto; min-width: 0; font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: #086b73; border-radius: 0; }
+.flow button:hover .q { transform: none; }
+.flow p { margin: .2rem 0; color: #294955; font-size: .9rem; }
+.flow small { color: var(--mut); line-height: 1.4; }
+.flow button:nth-child(5n + 2) .q { color: #6652a0; }
+.flow button:nth-child(5n + 3) .q { color: #2864a0; }
+.flow button:nth-child(5n + 4) .q { color: #9b5b20; }
+.strip b { color: #203e4b; }
+.fg .fs { border-radius: 9px; }
+.lin input, .fg input, .fg select, .fg textarea { border-radius: 9px; }
+@media (max-width: 860px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow button { display: flex; padding: .85rem; }
+  .flow button .tank::before { display: none; }
+  .flow .q { height: auto; min-width: 0; font-size: 1.7rem; }
+  main { padding: 1rem .8rem calc(5.8rem + env(safe-area-inset-bottom)); }
+  .top { min-height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow button { transition: none; }
+  .flow button:hover { transform: none; }
+}

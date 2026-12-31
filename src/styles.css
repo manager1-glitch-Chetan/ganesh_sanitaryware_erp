@@ -1,4 +1,5 @@
 @import './original.css';
 @import './responsive.css';
+@import './polish.css';
 @tailwind components;
 @tailwind utilities;
